@@ -8,10 +8,8 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.authentication.logout.LogoutHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -25,7 +23,7 @@ public class SecurityConfiguration {
         httpSecurity
                 .csrf(csrf -> csrf.disable()) // Use lambda to disable CSRF
                 .authorizeHttpRequests (authz -> authz
-                        .requestMatchers("/register/**", "/authenticate/**").permitAll() // Use lambda for request matchers
+                        .requestMatchers("api/v1/auth/**").permitAll() // Use lambda for request matchers
                         .anyRequest().authenticated()) // Use lambda to authenticate any request
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Use lambda for session management
