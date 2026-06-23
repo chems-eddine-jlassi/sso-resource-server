@@ -1,0 +1,10 @@
+server:
+  port: 8082
+  address: backend-resources
+spring:
+  application.name: backend-resources
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081
